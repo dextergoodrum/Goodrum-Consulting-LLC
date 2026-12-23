@@ -1,289 +1,327 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title> Goodrum Consulting LLC</title>
-
-    <link rel="shortcut icon" href="assets/images/fav.jpg">
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/css/fontawsom-all.min.css">
-    <link rel="stylesheet" type="text/css" href="assets/css/style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f7f0">
+<meta name="description" content="Goodrum Consulting helps teams define business metrics, trace data quality problems and assess whether data is ready for AI. Independent consulting by Dexter Goodrum in Atlanta, Georgia.">
+<title>Goodrum Consulting | Data governance, quality &amp; AI readiness</title>
+<style>
+:root{--bg:#f8f7f0;--ink:#0c2c38;--mint:#a4e6d2;--teal:#006b60;--line:#c6cec6;--sub:#435963;--serif:Georgia,"Times New Roman",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--pad:clamp(22px,6.4vw,132px);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:100%;background:var(--bg);color:var(--ink);font-synthesis:none;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}body,h1,h2,h3,p,ul,figure,dl,dd,fieldset,legend{padding:0;margin:0}
+body{min-width:280px}::selection{color:#092b35;background:#9de5cd}a{color:inherit;text-decoration:none}a:focus-visible,summary:focus-visible,input:focus-visible+label{outline:3px solid #ca7041;outline-offset:5px}
+svg{display:block}svg.icon{width:1.15em;height:1.15em;flex:none;stroke-width:1.6;stroke:currentColor;fill:none;transition:transform .22s}
+.sr{position:absolute;width:1px;height:1px;white-space:nowrap;overflow:hidden;clip-path:inset(50%);border:0;padding:0}
+.skip:focus{clip-path:none;width:auto;height:auto;top:14px;left:14px;background:#fff;z-index:10;padding:12px}
+.wrap{margin-inline:auto;width:min(calc(100% - var(--pad) * 2),1480px)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.048em;text-wrap:balance}
+h1{font-size:clamp(3.6rem,6.65vw,7.05rem);line-height:.995;letter-spacing:-.056em}
+h2{font-size:clamp(2.7rem,4.65vw,5.1rem)}
+h3{font-size:clamp(2rem,2.55vw,3rem)}
+p{font-size:clamp(1rem,1.24vw,1.25rem);line-height:1.57;color:var(--sub);text-wrap:pretty}
+em{font-weight:400;color:var(--teal)}
+.eyebrow,.kicker,dt,.number{font-family:var(--mono);font-size:.735rem;line-height:1.5;text-transform:uppercase;letter-spacing:.095em;font-weight:500}
+.eyebrow{display:flex;align-items:center;gap:13px;color:var(--teal)}
+.eyebrow:before{content:"";display:inline-block;width:32px;height:1px;flex:none;background:currentColor}
+.header,.brand,nav,.actions,.inline,.cta,.foot{display:flex;align-items:center}
+.header{justify-content:space-between;gap:clamp(20px,3.6vw,82px);min-height:96px;border-bottom:1px solid var(--line)}
+.brand{gap:12px;flex:none;font:normal clamp(1.38rem,1.92vw,2.08rem)/1 var(--serif);letter-spacing:-.048em}
+.brand svg{width:1.6em;height:1.6em;flex:none}
+nav{gap:clamp(22px,3.25vw,60px);font-size:.95rem;margin-left:auto}
+nav a{padding-block:14px}
+.inline,.cta{gap:13px;font-size:.965rem;line-height:1.3;font-weight:500;width:fit-content;justify-content:center}
+.inline{padding:10px 0;color:var(--teal);gap:8px}
+.cta{background:var(--ink);padding:16px 23px;color:#fff;gap:24px;transition:background .21s;border-radius:2px}
+.header .cta{color:var(--ink);background:transparent;border:1px solid var(--ink);font-size:.94rem;padding:11px 18px;gap:16px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:5.5%;align-items:center;padding-block:clamp(58px,5.15vw,104px) clamp(68px,6.5vw,124px)}
+.intro,.diagram,.sampleIntro,.definition{min-width:0}
+.intro h1{margin:clamp(25px,2.4vw,42px) 0 25px}
+.intro p{max-width:40ch;font-size:clamp(1.05rem,1.43vw,1.42rem);line-height:1.52}
+.actions{gap:clamp(17px,2.2vw,45px);margin-top:clamp(27px,2.6vw,52px);flex-wrap:wrap}
+.diagram{display:block;position:relative;background:#0b2b36;isolation:isolate;border-radius:2px;overflow:hidden}
+.diagram>svg{width:100%;height:auto}
+.diagram .tag{font-family:var(--mono);fill:#d7e9e4;font-size:15px;letter-spacing:1.05px}
+.diagram .money{font-family:var(--serif);font-size:32px;letter-spacing:-1.15px;fill:#fffef7}
+.diagram .total{font-size:65px;letter-spacing:-3px}
+.diagram .caption{font:13.5px var(--mono);letter-spacing:1.35px;fill:#c1d4d2}
+.diagram .edge{stroke:#8eb4b5}
+.diagram .strands{transform-origin:center;transition:opacity .2s}
+.diagram .signal{stroke-dasharray:4 540;stroke-dashoffset:4;animation:flow 7s infinite linear}
+.diagram .signal:nth-child(2){animation-delay:-2s}.diagram .signal:nth-child(3){animation-delay:-4s}
+@keyframes flow{to{stroke-dashoffset:-540}}
+.block{padding-block:clamp(60px,7.25vw,136px)}
+.services{border-top:1px solid var(--line);display:grid;grid-template-columns:34% 1fr;gap:8%}
+.services h2{margin-top:23px;max-width:9ch}
+.offer{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(20px,2.55vw,52px);padding-block:clamp(28px,3vw,50px);border-bottom:1px solid var(--line)}
+.offer:first-child{padding-top:0}.offer:last-child{padding-bottom:0;border:0}
+.number{color:var(--teal);font-size:.82rem;padding-top:.55em}
+.offer p{max-width:58ch;margin-top:12px}
+#example{background:var(--ink);color:var(--bg)}
+.sample{display:grid;grid-template-columns:.8fr 1.2fr;gap:8%;align-items:start}
+.sample .eyebrow,.sample em{color:var(--mint)}
+.sample h2{margin:24px 0}
+.sampleIntro p{color:#d7e6e5;max-width:39ch}
+.sampleIntro .source{font-size:.89rem;color:#acc6c8;line-height:1.55;padding-top:1.5em;border-top:1px solid #40606a;margin-top:2.1em}
+.definition{background:var(--bg);color:var(--ink);padding:clamp(23px,3.1vw,64px);border-radius:2px}
+fieldset{border:0;min-width:0}
+.metricChoices{border-bottom:1px solid var(--line);display:flex;gap:clamp(8px,2vw,42px);justify-content:space-between}
+.metricChoices label{cursor:pointer;min-height:42px;position:relative;display:grid;place-items:center;text-align:center;padding-bottom:12px;font-size:clamp(.91rem,1.17vw,1.1rem);color:#455e63;transition:color .2s}
+.metricChoices label:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.metricChoices input:checked+label{font-weight:600;color:var(--teal)}
+.metricChoices input:checked+label:after{transform:scaleX(1)}
+.measure{padding-top:30px}
+@supports selector(:has(*)){.measure{display:none}}
+@supports not selector(:has(*)){.metricChoices{display:none}}
+.definition:has(#metric-gross:checked) .measure-gross,.definition:has(#metric-net:checked) .measure-net,.definition:has(#metric-refunds:checked) .measure-refunds{display:block}
+.measure .kicker{color:var(--teal);margin-bottom:5px}
+.value{font:400 clamp(3.15rem,5vw,5.45rem)/1.1 var(--serif);letter-spacing:-.055em;color:var(--ink);font-variant-numeric:lining-nums}
+.math{display:block;line-height:1.5;font-size:clamp(.83rem,1.12vw,1.06rem);font-family:var(--mono);color:var(--teal);margin-top:9px;overflow-wrap:anywhere}
+dl{margin-top:26px}
+dl div{display:grid;grid-template-columns:6.55rem 1fr;gap:12px;border-top:1px solid var(--line);padding:14px 0}
+dl div:last-child{padding-bottom:0}
+dt{padding-top:3px;color:var(--teal);font-size:.7rem;letter-spacing:.075em}dd{font-size:clamp(.94rem,1.09vw,1.125rem);color:#314c55;line-height:1.5;min-width:0}
+dd code{font:.87em/1.5 var(--mono);overflow-wrap:anywhere;color:#174b50}
+.measure p{margin-top:5px;color:var(--sub);font-size:1rem;line-height:1.5}
+.about{display:grid;grid-template-columns:34% 1fr;gap:8%;border-bottom:1px solid var(--line)}
+.about h2{margin:22px 0 12px}.about .kicker{color:#4b6267}
+.about .statement{font:400 clamp(1.9rem,2.65vw,3.1rem)/1.22 var(--serif);letter-spacing:-.04em;color:var(--ink);max-width:36ch;margin-bottom:1.4rem}
+.about p{max-width:58ch}
+.reach{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:end}
+.reach h2{margin-top:22px}
+.reach p{font-size:1.06rem;max-width:44ch;margin-bottom:23px}
+.email{display:inline-flex;max-width:100%;gap:15px;flex-wrap:nowrap;align-items:center;color:var(--teal);font:400 clamp(1.35rem,2.2vw,2.45rem)/1.2 var(--serif);letter-spacing:-.04em;overflow-wrap:anywhere;border-bottom:1px solid currentColor;padding-bottom:7px}
+.email svg{width:.88em;height:.88em}.email span{min-width:0}
+.foot{border-top:1px solid var(--line);justify-content:space-between;gap:12px;padding-block:28px;font-size:.86rem;color:var(--sub)}
+.foot .inline{font-size:.875rem;flex:none}
+@media(hover:hover){nav a:hover,.metricChoices label:hover{color:var(--teal);text-decoration:underline;text-underline-offset:5px}.inline:hover svg{transform:translateY(3px)}.cta:hover,.header .cta:hover{background:var(--teal);color:white;border-color:var(--teal)}.cta:hover svg,.email:hover svg{transform:translate(2px,-2px)}.email:hover{color:var(--ink)}}
+@media(min-width:881px) and (max-width:1110px){:root{--pad:5vw}.hero{gap:4%}.actions{gap:15px}.actions .inline,.actions .cta{font-size:.91rem}.actions .cta{gap:12px;padding:15px}.sample{grid-template-columns:37% 1fr;gap:6%}.header{gap:27px}.diagram{align-self:stretch;display:grid;align-items:center}}
+@media(max-width:880px){.header{min-height:82px;gap:20px}nav{gap:22px}.header .cta{padding:10px 13px;gap:7px}.hero{grid-template-columns:1fr;gap:48px}.intro h1{font-size:clamp(3.55rem,9.6vw,5.8rem)}.intro p{max-width:48ch;font-size:1.17rem}.intro h1 br:first-of-type{display:none}.diagram{width:100%;max-width:615px;justify-self:center}.services,.sample,.about,.reach{grid-template-columns:1fr;gap:40px}.services h2{max-width:100%}.sampleIntro p,.about p{max-width:61ch}.sampleIntro .source{margin-top:1.25em;padding-top:1.25em}.definition{padding:clamp(22px,5vw,42px)}.metricChoices{justify-content:start;gap:7vw}.metricChoices label{font-size:1rem}.reach{gap:24px}.email{font-size:clamp(1.35rem,5.7vw,2.3rem)}.offer p{max-width:62ch}.offer .number{padding-top:.4em}}
+@media(max-width:690px){nav{display:none}.header{justify-content:space-between;min-height:76px;gap:12px}.brand{font-size:1.33rem;gap:9px}.header .cta{font-size:.87rem;padding:9px 12px}.hero{padding-block:47px 52px;gap:40px}.intro h1{font-size:clamp(3.11rem,12.1vw,5.25rem);line-height:1.02;margin-block:23px 19px}.intro h1 br:first-of-type{display:initial}.intro p{font-size:1.055rem}.eyebrow{font-size:.685rem;gap:10px}.eyebrow:before{width:24px}.actions{gap:12px 19px;margin-top:26px}.actions .cta{font-size:.91rem;gap:15px;padding:15px 17px}.actions .inline{font-size:.9rem;gap:7px}.block{padding-block:55px}.services,.about,.sample{gap:32px}.services h2,.sample h2,.about h2,.reach h2{margin-top:16px}.offer p{margin-top:10px}.number{font-size:.74rem}.offer h3{font-size:1.88rem}.metricChoices{gap:7px;justify-content:space-between}.metricChoices label{font-size:.895rem}.measure{padding-top:23px}.math{font-size:.83rem}dl div{grid-template-columns:1fr;gap:4px}dt{padding-top:0}.definition{padding:24px 21px}.about .statement{font-size:1.85rem}.foot{font-size:.78rem;padding-block:19px}.diagram .tag{font-size:18px}.diagram .money{font-size:36px}.diagram .total{font-size:69px}.diagram .caption{font-size:17px}}
+@media(max-width:405px){.brand{font-size:1.19rem}.brand svg{width:1.48em;height:1.48em}.header .cta{padding:9px 11px}.hero .actions{gap:16px}.actions .cta,.actions .inline{font-size:.86rem}.metricChoices label{font-size:.82rem}.definition{padding:22px 16px}.offer{gap:13px}.foot .inline{font-size:.78rem}.foot{align-items:baseline}}
+@media(max-width:365px){:root{--pad:18px}.brand{font-size:1.06rem;gap:6px}.header .cta{padding:9px 8px}.header .cta svg{display:none}.intro h1{font-size:clamp(2.45rem,13vw,3rem)}.hero .actions{gap:10px}.actions .cta{padding:13px 12px;gap:5px}.actions .cta,.actions .inline{font-size:.78rem}.email{font-size:1.15rem}.offer .number{display:none}.offer{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.signal{display:none}}
+@media print{.header nav,.header .cta,.actions,.metricChoices,.foot .inline,.diagram{display:none}.hero,.block{padding-block:22px;display:block}.measure{display:block!important;break-inside:avoid}.offer{break-inside:avoid}.sample{background:white;color:#123}.sample .eyebrow,.sample em,.sampleIntro p,.sampleIntro .source{color:var(--ink)}}
+</style>
 </head>
-
-    <body>
-        <div class="container-fluid">
-           <div class="container profile-container">
-               <div class="row">
-                   <div id="menu-jk" class="col-md-4">
-                       <div class="pro-s-cover">
-                           <img src="assets/images/gc.png" alt="">
-                           <h6>Goodrum Consulting LLC</h6>
-                           <span>Professional</span>
-                           <p>Data Consultation Agency</p>
-                           <div class="num-box w-100 d-flex">
-                               <div class="hire">
-                                   <b>70+</b> <br>
-                                   <span>Team Projects </span>
-                               </div>
-                               <div class="msg">
-                                   <b>7+ Years</b> <br>
-                                   <span>Experience</span>
-                               </div>
-                           </div>
-                           <div class="msg-box d-flex">
-                               <div class="hire">
-                                <a href="https://www.linkedin.com/in/dextergoodrum/"><button type="button" class="btn btn-outline-dark">Hire</button></a>
-                               </div>
-                               <div class="msg">
-                                <a href="https://www.linkedin.com/in/dextergoodrum/"><button type="button" class="btn btn-outline-dark">Message</button></a>
-                               </div>
-                           </div>
-                       </div>
-                       <div class="con-cover">
-                        <h4>Contact</h4>
-                        <ul class="row no-margin">
-                            <li><a href="https://www.linkedin.com/in/dextergoodrum/"><i class="fab fa-linkedin-in"></i></a></li>
-                            <li><a href="https://github.com/dextergoodrum"><i class="fab fa-github"></i></a></li>
-                        </ul>
-                           <div class="cd-ro row no-margin">
-                               <span>Phone</span>
-                               <p><i class="fas fa-phone-square"></i>+1 888 479 2417</p>
-                           </div>
-                           <div class="cd-ro row no-margin">
-                               <span>Email Address</span>
-                               <p><i class="fas fa-envelope-square"></i>contact@goodrumconsulting.com</p>
-                           </div>
-                       </div>
-                   </div>
-                   <div class="col-md-8">
-                       <div class="data-box">
-                           <h2>Business Profile</h2>
-                        <p>Proactive, intellectually curious and results-oriented professional team with experience in interpreting and analyzing data for driving business solutions. Proficient knowledge in statistics, mathematics, and analytics. Noted for establishing strategic mutually beneficial partnerships with key stakeholder to understand business needs, formulate solutions and thoroughly document processes.</p>
-                           <div class="btn-ro row no-margin">
-                               <ul class="btn-link">
-                                  <li>
-                                      <a href="https://www.linkedin.com/in/dextergoodrum/"><i class="fas fa-paper-plane"></i> Hire Me</a>
-                                  </li>
-                                  <li>
-                                      <a href="https://dextergoodrum.github.io/resume-website/dexter-resume.html"><i class="fas fa-cloud-download-alt"></i> Download Resume</a>
-                                  </li>
-                              </ul>
-                           </div>
-                       </div>
-                        <div class="data-box">
-                           <h2>Project History</h2>
-                           <div class="row exp-row">
-                               <h6>Quality Assurance Engineer</h6>
-                               <span>Qualtrics</span>
-                               <i>Sept 2021 - Present</i>
-                               <p>Developed SQL database queries to assist Product Managers express data health to customers of Qualtrics Inc. and Vizient Inc.
-                                Investigated missing discharge dates wthin clients data, ensuring customer’s data met CMS guidelines and notified when not.
-                                Used Google Sheets to create data visualization of customer’s data submission results, trending each hospitals relevant data points over time.
-                                Allevieated engineering hours by taking over and automating repetitive manual reports.
-                                Provided Project Team with data ingestion, data cleaning, quality assurance, transformation, submission, and retention within AWS S3 Buckets.
-                                Completed daily, weekly, and monthly QA checks ensuring customer product health was OK.
-                                Overhauled the pre-data submission QA process which greatly reduced manual file prep work in completing deadline critical manual checks.
-                                Closed approx. 40+ Multi Priority Level Support tickers for TAMs, CX Implementation, and Engineering team monthly.
-                                Documented proceesses for the team’s most critical processes within Coda Project Management Software, assisting future onboarding process.
-                                Collaborated with the Data Science team to further research improvements to clients data within the Qualtrics XM platform.
-                                Built data pipelines from the SFTP, Google Drive, and AWS to external Qualtrics Dashboards, enhancing customer experience.
-                                Participated in weekly calls with the Data Integrity Team, Project Managers, and Engineering as well as company wide celebratorty meetings.
-                                Reported data errors to customers and implemented fixes where necessary using JIRA for tracking.
-                                Created abstract Excel, Google Sheets, and SPSS tools to address manual data transformation tasks, especially for the function of “copy/paste”.                                
-                                </p> 
-                           </div>
-                           <div class="row exp-row">
-                               <h6>Business Data Leader</h6>
-                               <span>Wells Fargo</span>
-                               <i>April 2021 - August 2021</i>
-                               <p>Operations Business Support Role for Traded Products and Assets for Sale (TPD) Authorized Provisioning Point (APP), accessing specific datasets. across all data zones in the user acceptance (UAT) and production environments within the enterprise Data Lake.
-                                Monitored and triaging issues through proper channels, with access to raw, sanitized, conformed, and curated zones within the Data Lake.
-                                Responsible for implementing enterprise data governance policies for core enterprise data moving to an enterprise data lake. 
-                                Subject matter expert (SME) for Deposits and Retail Lending, elicited business requirements for Enterprise Data Quality Management.
-                                Profiled databases on the Enterprise Data Lake (Hadoop) to create data quality rules in Ab Initio.
-                                Transitioned to three different teams over two years as needed: eDQM Data Analysts, Data Defect Management Analyst, Consumer & Channel Business Data Leader Team Analyst.
-                                </p> 
-                           </div>
-                           <div class="row exp-row">
-                               <h6>Database Analyst</h6>
-                               <span>Wells Fargo</span>
-                               <i>Sept 2019 - April 2021</i>
-                               <p>Monitor Defect Ticketing Module, Produce Weekly Application Reporting Packages, Facilitate refular application partnet Defect Remediation Meetins, Escalation, Facilitate monthly GAP Forum Meeting, Provide Report Owners with defects/gaps associated with refulatory and/or risk data elements, produce monthly data quality dashboards for Data Domain Council meetings.
-                                Triage New Defect Tickets, provide scalable tools and sustainable processes for end-to-end data quality measurement and monitoring in alignment with Enterprise Data Governance (EDG) policy, provide consistency im data quality implementation, monitoring and reporting, provide support to Application Business Owners, application operation owners and technology data managers to define rules and benchmarks, partnet with ABOs , Application Operation Owners, and technologyu data managers to identifyu data defects and drive remediation activities.
-                                Preventative Controls, Detective Controls, and Data Movement as well as Core Data and Data Quality Dimensions of Completeness, Accuracy, Consistency, Validity, Timeliness, Uniqueness.
-                                Data Defnition/DQ Standardization, Remediate SOR issues and determine required data, Modernized/streamlined data flows, new consumption models, next generation tools for data acess, issue identification, Data Governance best practice, determining needed information, all with goal to improve agility and useability, providing one answer, and trusted information, lowering multiple answers across reports, and data issues, conformed and curated data, distrubuted production data, reconciled JIRA tickets.
-                                Data Migration from EDL 1.0 to 2.0 of 24 System of Records and 15 consumers from the legacy EDL 1.0 platform.
-                                Cordinating with EY consultants in determing BDL responsibilities, classtifying Domain Point of Contacts, Interim Bucket Aligmnets, Final Bucket. Alginments, Business Comments, ABO approvals, Consumption Use cases, Remidation Plan descriptions, and target dates.
-                                </p>
-                           </div>
-                           <div class="row exp-row">
-                            <h6>Business Analyst</h6>
-                            <span>Cotiviti</span>
-                            <i>Sept 2016 - Nov 2017</i>
-                            <p>Conducted thorough analyses and business intelligence, produced new insights and identified opportunities to develop programs to optimize performance while producing new policies base on client requests and business needs.
-                                Critically evaluated various data sets and reports to identify systematic discrepancies.
-                                Assessed business processes, anticipated requirements, uncovered areas for improvement, and developed and implemented solutions base on client requests and business needs.
-                                Diligently designed policy presentations to illustrate forecasted revenue, expenses, and trends for providers.
-                                Identified changes to processes/systems in bringing increased value to clients.
-                                Functioned as a resource in the connection of data providers by establishing plans of action for each provider engagement, and aligning providers with current industry standards.
-                                Expanded and improved existing processes and created new ones in accordance with data governance best practices.
-                                Actively directed monthly meetings as part of efforts in driving operational efficiency and maximize client savings.
-                                Facilitated and collaborated workflow between onshore and offshore teams.  
-                                </p>
-                        </div>
-                        <div class="row exp-row">
-                            <h6>Medical Policy Analyst</h6>
-                            <span>Cotiviti</span>
-                            <i>Sept 2016 - Nov 2017</i>
-                            <p>Actively involved with providing assistance and managerial support to accomplish overall medical center plans, goals and objectives through a wide range of substantive reviews, studies, and analyses of clinical and administrative programs and operations.
-                                Followed established guidelines for turnaround time and quality as defined in the Policy Inquiry Policy and Procedure Manual.
-                                Formulated opportunities for improvement in medical plan design, upheld provider billing trends and high-dollar claims in recommending new payment policies.
-                                Established complete policy analysis, including positives and negatives of alternative solutions, recommended solutions, and needed resources.
-                                Systematically implemented ad hoc reports projecting potential savings based on revamped modifications.
-                                Thoughtfully formulated health plan recommendations with medical doctor advisory team increasing provider savings.
-                                Conducted special projects and studies to analyze, evaluate, and provide recommendations on administrative programs or issues, and strengthened medical terminology knowledge to create approximately 300 Health Plan Policies for health plan providers.
-                                Reviewed narrative, data, and statistical information and supporting materials with regards to compliance with the standards of external bodies.
-                                </p>
-                        </div>
-                        <div class="row exp-row last">
-                            <h6>Information Center Manager</h6>
-                            <span>Georgia State University</span>
-                            <i>Sept 2012 - Aug 2016</i>
-                            <p>Successfully upgraded University’s Information Station with current software and resources for a student body of over 20,000. 
-                                Ensured proper onboarding, training and effectively supervised operations of student staff while upholding and recommending departmental policies. 
-                                Led all operational activity and allocation of resources across the Student Hire team to meet team deliverables and individual career goals.
-                                Organized workflow across the team on a daily basis by utilizing web applications and scheduling software for work schedules, ensuring full contingency plans are in place and key priorities are achieved.
-                                Conducted quarterly training with staff to review operational goals, set targets, administer awards to ensure consistency with key performance objectives.
-                                Diligently coordinated VIP events with management team ensuring guest speakers were accommodated adequately
-                                Championed data collection by conducting various surveys of students' body for information display recommendations.
-                                </p>
-                        </div>
-                       </div>
-                       
-                       <div class="data-box education-detail">
-                           <h2>Education</h2>
-                          <div class="service no-margin row">
-                              <div class="col-sm-3 no-padding resume-dat serv-logo">
-                                  <h6>Dec 2021</h6>
-                                <p>Google</p>
-                              </div>
-                              <div class="col-sm-9 rgbf">
-                                  <h5>Cloud Data Engineer Specialization</h5>
-                              </div>
-                          </div>
-                          <div class="service no-margin row">
-                              <div class="col-sm-3 no-padding resume-dat serv-logo">
-                                  <h6>Sept 2021</h6>
-                                <p>Google</p>
-                              </div>
-                              <div class="col-sm-9 rgbf">
-                                  <h5>Data Analytics Certification</h5>
-                              </div>
-                          </div>
-                          <div class="service no-margin row">
-                              <div class="col-sm-3 no-padding resume-dat serv-logo">
-                                  <h6>May 2016</h6>
-                                <p>Biology, B.S.</p>
-                              </div>
-                              <div class="col-sm-9 rgbf">
-                                  <h5>Georgia State University</h5>
-                              </div>
-                          </div>
-                       </div>
-                       
-                       <div class="data-box service-box">
-                           <h2>Services</h2>
-                           <div class="service no-margin row">
-                              <div class="col-sm-2 no-padding serv-logo">
-                                   <i class="fab fa-delicious"></i>
-                              </div>
-                              <div class="col-sm-10 rgbf serv-det">
-                                  <h5>SQL</h5>
-                                  <p>Able to query varying databases including but not limited to AWS, Google Cloud, Microsoft Azure, Hadoop, MySQL, MongoDB.</p>
-                              </div>
-                          </div>
-                          <div class="service no-margin row">
-                              <div class="col-sm-2 no-padding serv-logo">
-                                    <i class="fas fa-code"></i>
-                              </div>
-                              <div class="col-sm-10 rgbf serv-det">
-                                  <h5>Python</h5>
-                                  <p>Utlized this programming language to script repetitive tasks, alleviating manual load.</p>
-                              </div>
-                          </div>
-                          <div class="service no-margin row">
-                              <div class="col-sm-2 no-padding serv-logo">
-                                   <i class="fab fa-chrome"></i>
-                              </div>
-                              <div class="col-sm-10 rgbf serv-det">
-                                  <h5>R</h5>
-                                  <p>Familiar with this from the two data certifications listed above. Not frequently used but can be helpful in certain situations.</p>
-                              </div>
-                          </div>
-                          <div class="service no-margin row">
-                              <div class="col-sm-2 no-padding serv-logo">
-                                    <i class="fab fa-android"></i>
-                              </div>
-                              <div class="col-sm-10 rgbf serv-det">
-                                  <h5>Data Visualization</h5>
-                                  <p>Designed multiple visualizations over the years with Microsoft Excel, Power BI, Tableu, Google Sheets, and more.</p>
-                              </div>
-                          </div>
-                           
-                       </div>
-                       
-                       <div class="data-box contact-tab">
-                           <h2>Contact Me</h2>
-                           <div class="row no-margin">
-                                          <div class="col-md-12 no-padding">
-                                               <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13286.131732480288!2d-84.04040825491529!3d33.64335051292241!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88f44caf2d800a57%3A0xa4f36beb02ef7121!2sRegus%20-%20Conyers%20-%20Corner%20Market%20at%20Almand%20Creek!5e0!3m2!1sen!2sus!4v1674566523741!5m2!1sen!2sus"  frameborder="0" style="border:0" allowfullscreen></iframe>
-                                          </div>
-                                          <div class="col-md-12">
-                                             <br>
-                                              <div class="row cont-row no-margin">
-                                                  <div class="col-sm-6">
-                                                      <input placeholder="Enter Full Name" type="text" class="form-control form-control-sm">
-                                                  </div>
-                                                   <div class="col-sm-6">
-                                                      <input placeholder="Enter Email Address" type="text" class="form-control form-control-sm">
-                                                  </div>
-                                              </div>
-                                              <div class="row cont-row no-margin">
-                                                  <div class="col-sm-6">
-                                                      <input placeholder="Enter Mobile Number" type="text" class="form-control form-control-sm">
-                                                  </div>
-                                                   
-                                              </div>
-                                              <div class="row cont-row no-margin">
-                                                  <div class="col-sm-12">
-                                                     <textarea placeholder="Enter your Message" class="form-control form-control-sm" rows="10"></textarea>
-                                                  </div>
-                                                  
-                                              </div>
-                                              <div class="row cont-row no-margin">
-                                                  <div class="col-sm-6">
-                                                      <button class="btn btn-sm btn-success">Send Message</button>
-                                                  </div>
-                                                   
-                                              </div>
-                                          </div>
-                                      </div>
-                       </div>
-                       
-                       
-                   </div>
-               </div>
-           </div>
-        </div> 
-    </body>
-
-<script src="assets/js/jquery-3.2.1.min.js"></script>
-<script src="assets/js/popper.min.js"></script>
-<script src="assets/js/bootstrap.min.js"></script> 
-<script type="application/javascript" src="assets/js/jquery-scrolltofixed-min.js"></script>       
-<script src="assets/js/script.js"></script>
-
-
+<body id="top">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<symbol id="external" viewBox="0 0 24 24"><path d="M5.5 18.5 18.5 5.5M5 5.5h13.5V19"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></symbol>
+</svg>
+<a class="sr skip" href="#main">Skip to content</a>
+<header class="wrap header">
+<a href="#top" class="brand" aria-label="Goodrum Consulting home">
+<svg viewBox="0 0 46 46" aria-hidden="true"><path fill="currentColor" d="M42 10A22 22 0 1 0 22 45V35A12 12 0 1 1 34 16Z"/><path fill="#007466" d="M22 21H45V25A22 22 0 0 1 25 45V35A12 12 0 0 0 34 29H22Z"/></svg>
+<span>Goodrum Consulting</span></a>
+<nav aria-label="Primary"><a href="#services">Services</a><a href="#example">Example</a><a href="#about">About</a></nav>
+<a class="cta" href="#contact">Contact <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+</header>
+<main id="main">
+<section class="wrap hero" aria-labelledby="headline">
+<div class="intro">
+<div class="eyebrow">Independent data consulting</div>
+<h1 id="headline">Know where <br>your numbers <br><em>come from.</em></h1>
+<p>I help teams trace conflicting reports to their source, agree on definitions and decide which data they can use for AI.</p>
+<div class="actions"><a class="cta" href="mailto:contact@goodrumconsulting.com?subject=Data%20consulting%20inquiry">Discuss a project <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+<a class="inline" href="#example">See an example <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></div>
+</div>
+<div class="diagram">
+<svg viewBox="0 0 620 575" role="img" aria-labelledby="chartTitle chartDescription" xmlns="http://www.w3.org/2000/svg">
+<title id="chartTitle">How to trace net sales for a fictional store</title>
+<desc id="chartDescription">Three strands meet at net sales. Gross sales of $132,000 less $5,300 in discounts and $8,300 in refunds yield $118,400 in net sales.</desc>
+<defs>
+<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#acd8ce" opacity=".18"/></pattern>
+<radialGradient id="shade"><stop offset="0%" stop-color="#155160"/><stop offset="100%" stop-color="#0a2a37"/></radialGradient>
+<linearGradient id="a" x2="0%" y2="100%"><stop stop-color="#b6f7da"/><stop offset="100%" stop-color="#32d1c4"/></linearGradient>
+<linearGradient id="b" x2="0%" y2="100%"><stop stop-color="#c9dcfe"/><stop offset="100%" stop-color="#83b4e7"/></linearGradient>
+<linearGradient id="c" x2="0%" y2="100%"><stop stop-color="#f8da9d"/><stop offset="100%" stop-color="#f3a879"/></linearGradient>
+</defs>
+<rect width="620" height="575" fill="#0a2a37"/>
+<rect width="620" height="575" fill="url(#shade)" opacity=".8"/>
+<rect width="620" height="575" fill="url(#dots)"/>
+<g fill="none" class="edge" opacity=".6"><path d="M26 38h16m-8-8v16m544-8h16m-8-8v16M26 537h16m-8-8v16m544-8h16m-8-8v16"/></g>
+<g text-anchor="middle">
+<text x="310" y="43" class="caption">FICTIONAL RETAIL DATA</text>
+<g class="tag"><text x="115" y="97">GROSS SALES</text><text x="310" y="97">DISCOUNTS</text><text x="505" y="97">REFUNDS</text></g>
+<g class="money"><text x="115" y="136">$132,000</text><text x="310" y="136">−$5,300</text><text x="505" y="136">−$8,300</text></g>
+</g>
+<g opacity=".25" stroke="#9cceca" fill="none" stroke-dasharray="2 7"><path d="M115 166V413M310 166V413M505 166V413M32 290H588"/></g>
+<g class="strands" fill="none" stroke-width="1.35" stroke-linecap="round">
+<g stroke="url(#a)"><path d="M115 166C-20 346 401 200 310 409" opacity="0.43"/>
+<path d="M115 166C-19 341 406 201 310 409" opacity="0.46"/>
+<path d="M115 166C-17 337 412 202 310 409" opacity="0.49"/>
+<path d="M115 166C-13 332 417 204 310 409" opacity="0.51"/>
+<path d="M115 166C-8 328 422 208 310 409" opacity="0.54"/>
+<path d="M115 166C-2 323 427 212 310 409" opacity="0.57"/>
+<path d="M115 166C6 319 433 217 310 409" opacity="0.60"/>
+<path d="M115 166C15 314 438 223 310 409" opacity="0.63"/>
+<path d="M115 166C25 310 443 230 310 409" opacity="0.65"/>
+<path d="M115 166C36 305 448 237 310 409" opacity="0.68"/>
+<path d="M115 166C48 301 454 245 310 409" opacity="0.71"/>
+<path d="M115 166C60 296 459 253 310 409" opacity="0.74"/>
+<path d="M115 166C73 292 464 262 310 409" opacity="0.77"/>
+<path d="M115 166C87 287 469 271 310 409" opacity="0.79"/>
+<path d="M115 166C101 283 475 281 310 409" opacity="0.82"/>
+<path d="M115 166C115 278 480 290 310 409" opacity="0.85"/>
+<path d="M115 166C129 273 485 299 310 409" opacity="0.82"/>
+<path d="M115 166C143 269 491 309 310 409" opacity="0.79"/>
+<path d="M115 166C157 264 496 318 310 409" opacity="0.77"/>
+<path d="M115 166C170 260 501 327 310 409" opacity="0.74"/>
+<path d="M115 166C182 255 506 335 310 409" opacity="0.71"/>
+<path d="M115 166C194 251 512 343 310 409" opacity="0.68"/>
+<path d="M115 166C205 246 517 350 310 409" opacity="0.65"/>
+<path d="M115 166C215 242 522 357 310 409" opacity="0.63"/>
+<path d="M115 166C224 237 527 363 310 409" opacity="0.60"/>
+<path d="M115 166C232 233 533 368 310 409" opacity="0.57"/>
+<path d="M115 166C238 228 538 372 310 409" opacity="0.54"/>
+<path d="M115 166C243 224 543 376 310 409" opacity="0.51"/>
+<path d="M115 166C247 219 548 378 310 409" opacity="0.49"/>
+<path d="M115 166C249 215 554 379 310 409" opacity="0.46"/>
+<path d="M115 166C250 210 559 380 310 409" opacity="0.43"/></g>
+<g stroke="url(#b)"><path d="M310 166C224 280 56 278 310 409" opacity="0.43"/>
+<path d="M310 166C224 277 60 278 310 409" opacity="0.46"/>
+<path d="M310 166C226 275 65 279 310 409" opacity="0.49"/>
+<path d="M310 166C228 272 69 280 310 409" opacity="0.51"/>
+<path d="M310 166C231 270 73 282 310 409" opacity="0.54"/>
+<path d="M310 166C236 267 77 284 310 409" opacity="0.57"/>
+<path d="M310 166C240 265 82 286 310 409" opacity="0.60"/>
+<path d="M310 166C246 262 86 289 310 409" opacity="0.63"/>
+<path d="M310 166C252 260 90 292 310 409" opacity="0.65"/>
+<path d="M310 166C259 257 94 295 310 409" opacity="0.68"/>
+<path d="M310 166C267 255 99 299 310 409" opacity="0.71"/>
+<path d="M310 166C275 252 103 303 310 409" opacity="0.74"/>
+<path d="M310 166C283 250 107 307 310 409" opacity="0.77"/>
+<path d="M310 166C292 247 111 311 310 409" opacity="0.79"/>
+<path d="M310 166C301 245 116 316 310 409" opacity="0.82"/>
+<path d="M310 166C310 242 120 320 310 409" opacity="0.85"/>
+<path d="M310 166C319 239 124 324 310 409" opacity="0.82"/>
+<path d="M310 166C328 237 129 329 310 409" opacity="0.79"/>
+<path d="M310 166C337 234 133 333 310 409" opacity="0.77"/>
+<path d="M310 166C345 232 137 337 310 409" opacity="0.74"/>
+<path d="M310 166C353 229 141 341 310 409" opacity="0.71"/>
+<path d="M310 166C361 227 146 345 310 409" opacity="0.68"/>
+<path d="M310 166C368 224 150 348 310 409" opacity="0.65"/>
+<path d="M310 166C374 222 154 351 310 409" opacity="0.63"/>
+<path d="M310 166C380 219 158 354 310 409" opacity="0.60"/>
+<path d="M310 166C384 217 163 356 310 409" opacity="0.57"/>
+<path d="M310 166C389 214 167 358 310 409" opacity="0.54"/>
+<path d="M310 166C392 212 171 360 310 409" opacity="0.51"/>
+<path d="M310 166C394 209 175 361 310 409" opacity="0.49"/>
+<path d="M310 166C396 207 180 362 310 409" opacity="0.46"/>
+<path d="M310 166C396 204 184 362 310 409" opacity="0.43"/></g>
+<g stroke="url(#c)"><path d="M505 166C640 350 224 212 310 409" opacity="0.43"/>
+<path d="M505 166C639 345 219 213 310 409" opacity="0.46"/>
+<path d="M505 166C637 341 213 214 310 409" opacity="0.49"/>
+<path d="M505 166C633 336 208 216 310 409" opacity="0.51"/>
+<path d="M505 166C628 332 203 220 310 409" opacity="0.54"/>
+<path d="M505 166C622 327 198 224 310 409" opacity="0.57"/>
+<path d="M505 166C614 323 192 229 310 409" opacity="0.60"/>
+<path d="M505 166C605 318 187 235 310 409" opacity="0.63"/>
+<path d="M505 166C595 314 182 242 310 409" opacity="0.65"/>
+<path d="M505 166C584 309 177 249 310 409" opacity="0.68"/>
+<path d="M505 166C572 305 171 257 310 409" opacity="0.71"/>
+<path d="M505 166C560 300 166 265 310 409" opacity="0.74"/>
+<path d="M505 166C547 296 161 274 310 409" opacity="0.77"/>
+<path d="M505 166C533 291 156 283 310 409" opacity="0.79"/>
+<path d="M505 166C519 287 150 293 310 409" opacity="0.82"/>
+<path d="M505 166C505 282 145 302 310 409" opacity="0.85"/>
+<path d="M505 166C491 277 140 311 310 409" opacity="0.82"/>
+<path d="M505 166C477 273 134 321 310 409" opacity="0.79"/>
+<path d="M505 166C463 268 129 330 310 409" opacity="0.77"/>
+<path d="M505 166C450 264 124 339 310 409" opacity="0.74"/>
+<path d="M505 166C438 259 119 347 310 409" opacity="0.71"/>
+<path d="M505 166C426 255 113 355 310 409" opacity="0.68"/>
+<path d="M505 166C415 250 108 362 310 409" opacity="0.65"/>
+<path d="M505 166C405 246 103 369 310 409" opacity="0.63"/>
+<path d="M505 166C396 241 98 375 310 409" opacity="0.60"/>
+<path d="M505 166C388 237 92 380 310 409" opacity="0.57"/>
+<path d="M505 166C382 232 87 384 310 409" opacity="0.54"/>
+<path d="M505 166C377 228 82 388 310 409" opacity="0.51"/>
+<path d="M505 166C373 223 77 390 310 409" opacity="0.49"/>
+<path d="M505 166C371 219 71 391 310 409" opacity="0.46"/>
+<path d="M505 166C370 214 66 392 310 409" opacity="0.43"/></g>
+</g>
+<g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9">
+<path class="signal" d="M115 166C115 278 480 290 310 409"/>
+<path class="signal" d="M310 166C310 242 120 320 310 409"/>
+<path class="signal" d="M505 166C505 282 145 302 310 409"/>
+</g>
+<g stroke="#092b38" stroke-width="3"><circle cx="115" cy="166" r="7" fill="#b6f7da"/><circle cx="310" cy="166" r="7" fill="#c9dcfe"/><circle cx="505" cy="166" r="7" fill="#f8da9d"/><circle cx="310" cy="409" r="8" fill="#f8f7ef"/></g>
+<circle cx="310" cy="409" r="14" fill="none" stroke="#e6fffa" stroke-width="1" opacity=".65"/>
+<g text-anchor="middle"><text x="310" y="462" class="tag">NET SALES</text><text x="310" y="529" class="money total">$118,400</text></g>
+</svg>
+</div>
+</section>
+<section class="wrap services block" id="services" aria-labelledby="services-title">
+<div><div class="eyebrow">Services</div><h2 id="services-title">Where I can help</h2></div>
+<div class="offers">
+<article class="offer"><span class="number">01</span><div><h3>Data governance</h3><p>If two teams define a customer differently, I bring the owners together and document the agreed definition, its source and who can approve a change.</p></div></article>
+<article class="offer"><span class="number">02</span><div><h3>Data quality</h3><p>When a dashboard and a source system disagree, I trace the discrepancy, write a test to catch it next time and document who should investigate.</p></div></article>
+<article class="offer"><span class="number">03</span><div><h3>AI readiness</h3><p>Before you connect an AI assistant to internal data, I map what it can access, flag sensitive fields and define test cases for answers that need human review.</p></div></article>
+</div>
+</section>
+<section id="example" aria-labelledby="example-title">
+<div class="wrap block sample">
+<div class="sampleIntro">
+<div class="eyebrow">Interactive data dictionary</div>
+<h2 id="example-title">Two reports.<br><em>Which is right?</em></h2>
+<p>The sales team reports $132,000 for the month. Finance reports $118,400. Both use the same orders. The difference is what each team subtracts.</p>
+<p style="margin-top:1em">Choose a metric to see how the definition changes the answer and what to check before using it.</p>
+<p class="source">Fictional online store, one month of sales in USD. All refunds apply to this month’s orders. Figures exclude tax and shipping.</p>
+</div>
+<div class="definition">
+<fieldset>
+<legend class="sr">Which sales metric would you like to inspect?</legend>
+<div class="metricChoices">
+<input class="sr" type="radio" id="metric-gross" name="metric" value="gross"><label for="metric-gross">Gross sales</label>
+<input class="sr" type="radio" id="metric-net" name="metric" value="net" checked><label for="metric-net">Net sales</label>
+<input class="sr" type="radio" id="metric-refunds" name="metric" value="refunds"><label for="metric-refunds">Refund rate</label>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<article class="measure measure-gross" aria-label="Gross sales">
+<div class="kicker">Gross sales</div><div class="value">$132,000</div>
+<p>What was the value of the merchandise sold at list price?</p>
+<span class="math">600 units × $220 per unit</span>
+<dl><div><dt>Definition</dt><dd>Total list value of fulfilled units before discounts and refunds.</dd></div>
+<div><dt>Source</dt><dd><code>order_lines.units</code> × <code>order_lines.list_price</code>, summed across fulfilled orders.</dd></div>
+<div><dt>Owner</dt><dd>Sales operations</dd></div>
+<div><dt>Check</dt><dd>Count each order line once. Exclude canceled orders before adding the amounts.</dd></div></dl>
+</article>
+<article class="measure measure-net" aria-label="Net sales">
+<div class="kicker">Net sales</div><div class="value">$118,400</div>
+<p>How much did we keep after discounts and refunds?</p>
+<span class="math">$132,000 − $5,300 − $8,300</span>
+<dl><div><dt>Definition</dt><dd>Gross sales less discounts applied at checkout and refunds issued after purchase.</dd></div>
+<div><dt>Source</dt><dd>Gross sales, <code>order_lines.discount</code> and <code>refunds.amount</code>.</dd></div>
+<div><dt>Owner</dt><dd>Finance</dd></div>
+<div><dt>Check</dt><dd>Match each refund to the original order and verify the monthly total against the ledger.</dd></div></dl>
+</article>
+<article class="measure measure-refunds" aria-label="Refund rate">
+<div class="kicker">Refund rate by value</div><div class="value">6.55%</div>
+<p>What share of the amount customers paid did we return?</p>
+<span class="math">$8,300 ÷ ($132,000 − $5,300) × 100</span>
+<dl><div><dt>Definition</dt><dd>Refunded dollars divided by sales after discounts, before refunds. Rounded to two decimals.</dd></div>
+<div><dt>Source</dt><dd><code>refunds.amount</code>, gross sales and <code>order_lines.discount</code>.</dd></div>
+<div><dt>Owner</dt><dd>Customer operations</dd></div>
+<div><dt>Check</dt><dd>Compare dollars with dollars. If sales after discounts are zero, report the rate as unavailable.</dd></div></dl>
+</article>
+</div>
+</fieldset>
+</div>
+</div>
+</section>
+<section class="wrap block about" id="about" aria-labelledby="about-title">
+<div><div class="eyebrow">About the founder</div><h2 id="about-title">Dexter Goodrum</h2><div class="kicker">Atlanta, Georgia</div></div>
+<div><p class="statement">I start with the decision someone needs to make. Then I work backward to the data behind it.</p>
+<p>I run Goodrum Consulting, an independent data consultancy. You work directly with me to trace the numbers, bring the right people into the conversation and leave your team with definitions and checks it can maintain.</p></div>
+</section>
+<section class="wrap block reach" id="contact" aria-labelledby="contact-title">
+<div><div class="eyebrow">Contact</div><h2 id="contact-title">Which number is <em>in question?</em></h2></div>
+<div><p>Tell me what your team is trying to decide and where the data gets in the way. A short description is enough. Please leave out private records.</p>
+<a class="email" href="mailto:contact@goodrumconsulting.com?subject=Data%20consulting%20inquiry"><span>contact@goodrumconsulting.com</span> <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></div>
+</section>
+</main>
+<footer class="wrap foot"><span>© 2026 Goodrum Consulting LLC</span><a class="inline" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a></footer>
+</body>
 </html>
