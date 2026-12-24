@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>Goodrum Consulting | AI governance updates</title>
+    <link>https://www.goodrumconsulting.com/#briefing</link>
+    <description>Selected publications on AI governance and a question for your team.</description>
+    <language>en-us</language>
+    <item>
+      <title>Who can pause an AI system?</title>
+      <link>https://www.gov.uk/government/news/uk-drives-global-conversation-on-ai-safety-as-aisi-sets-out-best-practice</link>
+      <guid>https://www.gov.uk/government/news/uk-drives-global-conversation-on-ai-safety-as-aisi-sets-out-best-practice</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>UK AI Security Institute — The UK AI Security Institute released three voluntary drafts on frontier AI safety, including how people can intervene when systems go wrong. Ask the support lead to pause the refund assistant. Check that customers still have a way to reach a person.</description>
+    </item>
+    <item>
+      <title>What would count as an improvement?</title>
+      <link>https://www.oecd.org/en/publications/approaches-to-measuring-the-impact-of-artificial-intelligence-in-government_ce9b3ad9-en.html</link>
+      <guid>https://www.oecd.org/en/publications/approaches-to-measuring-the-impact-of-artificial-intelligence-in-government_ce9b3ad9-en.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <description>OECD — The OECD’s guide to evaluating government AI projects recommends setting measurable goals and recording a baseline before approval. Measure how long refunds take today and how often staff correct them. Compare both figures after a pilot.</description>
+    </item>
+    <item>
+      <title>How much access should an AI agent have?</title>
+      <link>https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems</link>
+      <guid>https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems</guid>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 GMT</pubDate>
+      <description>NIST — NIST researchers propose limiting an agent’s permissions to its assigned task and defining when a person needs to take over. Give the agent a request one cent above its approval threshold. Verify that it sends the case for review and leaves the payment untouched.</description>
+    </item>
+  </channel>
+</rss>
