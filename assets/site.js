@@ -14,7 +14,7 @@
  }
  function route(){
   const id=location.hash.slice(1),target=by(id);
-  if(!career&&['career','included','request'].includes(id)){location.replace('career-advising/index.html#'+id);return}
+  if(!career&&['career','included','adviser','request'].includes(id)){location.replace('career-advising/index.html#'+id);return}
   const advising=!!career && (!home||(id==='main'&&!career.hidden)||(target && career.contains(target)));
   if(home&&career){
    career.hidden=!advising;home.hidden=!!advising;
@@ -26,8 +26,8 @@
   if(advising)adv.setAttribute('aria-current','page');else adv.removeAttribute('aria-current');
   if(target&&id!=='main'){
    if(id==='top'||id==='career')window.scrollTo(0,0);
-   else if(['contact','about','ai-governance','briefing','example','services','included','request'].includes(id))target.scrollIntoView({block:'start'});
-   if(['top','career','contact','about','ai-governance','briefing','example','services','included','request'].includes(id)){target.tabIndex=-1;target.focus({preventScroll:true})}
+   else if(['contact','about','experience','capabilities','adviser','ai-governance','briefing','example','services','included','request'].includes(id))target.scrollIntoView({block:'start'});
+   if(['top','career','contact','about','experience','capabilities','adviser','ai-governance','briefing','example','services','included','request'].includes(id)){target.tabIndex=-1;target.focus({preventScroll:true})}
   }
   updateDock();
  }
@@ -36,6 +36,13 @@
  document.addEventListener('toggle',updateDock,true);
  function choose(group,picked){
    group.forEach(b=>{const sel=b===picked;by(b.getAttribute('aria-controls')).hidden=!sel;b.setAttribute('aria-pressed',String(sel))})
+ }
+ const studyPicker=one('.study-choices');
+ if(studyPicker){
+  const choices=all('.study-choices button');
+  choices.forEach(b=>b.addEventListener('click',()=>choose(choices,b)));
+  choose(choices,choices[0]);
+  studyPicker.hidden=false;
  }
  const picks=all('.case-picker button');
  let selectedByVisitor=false;
