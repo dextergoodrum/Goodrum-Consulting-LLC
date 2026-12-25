@@ -26,8 +26,8 @@
   if(advising)adv.setAttribute('aria-current','page');else adv.removeAttribute('aria-current');
   if(target&&id!=='main'){
    if(id==='top'||id==='career')window.scrollTo(0,0);
-   else if(['contact','about','experience','capabilities','adviser','ai-governance','briefing','example','services','included','request'].includes(id))target.scrollIntoView({block:'start'});
-   if(['top','career','contact','about','experience','capabilities','adviser','ai-governance','briefing','example','services','included','request'].includes(id)){target.tabIndex=-1;target.focus({preventScroll:true})}
+   else if(['contact','engagements','about','experience','capabilities','adviser','ai-governance','briefing','example','services','included','request'].includes(id))target.scrollIntoView({block:'start'});
+   if(['top','career','contact','engagements','about','experience','capabilities','adviser','ai-governance','briefing','example','services','included','request'].includes(id)){target.tabIndex=-1;target.focus({preventScroll:true})}
   }
   updateDock();
  }
@@ -47,6 +47,17 @@
  const picks=all('.case-picker button');
  let selectedByVisitor=false;
  if(by('topic'))by('topic').addEventListener('change',()=>{selectedByVisitor=true});
+ all('[data-engagement],[data-contract]').forEach(link=>link.addEventListener('click',event=>{
+  if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!by('business-ready').hidden)return;
+  if(link.hasAttribute('data-contract')){
+   by('c2c').checked=true;
+  }else{
+   by('engagement').value=link.dataset.engagement;
+   if(link.dataset.engagement==='fractional'&&!selectedByVisitor&&!by('goal').value.trim()&&!by('target').value.trim()){
+    by('topic').value='governance';
+   }
+  }
+ }));
  function showCase(button){
   choose(picks,button);
   if(!selectedByVisitor&&!by('goal').value.trim()&&!by('target').value.trim()&&by('business-ready').hidden){
@@ -90,7 +101,17 @@
  }
  prepare({ids:['project-form','business-ready','brief-text','brief-open','brief-copy','brief-status','brief-edit','brief-heading'],compose:v=>{
    const field=by('topic'),area=field.value==='general'?'Data consulting':field.selectedOptions[0].textContent;
-   return [area+' inquiry',['I’d like to discuss a project with Goodrum Consulting.','','Project area: '+area,v('goal'),...(v('target')?['','Timing: '+v('target')]:[])]]
+   const mode=by('engagement'),c2c=by('c2c').checked;
+   const support=mode.value==='unsure'?'':mode.selectedOptions[0].textContent;
+   const subject=[c2c?'C2C':'',support,area+' inquiry'].filter(Boolean).join(' | ');
+   const service=field.value==='ai'?area:area.toLowerCase();
+   const interest=mode.value==='fractional'?'ongoing, part-time help with '+service:
+     mode.value==='project'?'a one-time '+service+' project':service;
+   return [subject,[
+    'I’m interested in '+interest+'.','',v('goal'),
+    ...(v('target')?['','Preferred timing or hours — '+v('target')]:[]),
+    ...(c2c?['','Could we discuss a corp-to-corp (C2C) contract with Goodrum Consulting LLC?']:[])
+   ]];
  }});
  prepare({ids:['ask','ready','letter-body','mail-draft','copy-draft','copy-status','revise','draft-title'],compose:v=>['Résumé review | $99',['I’m interested in the $99 résumé review. Could you send me a few available times?','','Job link or role: '+v('job'),'My question: '+v('ask-text'),...(v('zone')?['Time zone: '+v('zone')]:[])]]});
  route();

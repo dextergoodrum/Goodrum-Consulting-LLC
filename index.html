@@ -38,7 +38,7 @@
   <div class="eyebrow">Independent data consulting</div>
   <h1 id="headline">Know where your<br><em>numbers come from.</em></h1>
   <p class="lead">When two reports disagree, I trace the difference back to the source and give your team a way to catch it next time.</p>
-  <div class="actions"><a class="cta" href="#contact">Discuss a project</a><a class="line" href="#example">See sample work</a></div>
+  <div class="actions"><a class="cta" href="#engagements">Work with me</a><a class="line" href="#example">See sample work</a></div>
  </div>
 </section>
 <section class="proof" aria-labelledby="proof-title">
@@ -258,14 +258,32 @@
   </div>
  </div>
 </section>
-<section class="process" aria-labelledby="process-title">
+<section class="process" id="engagements" aria-labelledby="process-title">
  <div class="wrap block">
-  <div class="eyebrow">Working together</div>
-  <h2 id="process-title">From first question to handoff</h2>
-  <div class="agenda">
-   <div><h3>Define the scope</h3><p>We discuss the question, the people who use the answer and the reports involved. I outline the deliverables, timing and fee for your approval.</p></div>
-   <div><h3>Trace the evidence</h3><p>I follow a sample through your process, compare definitions with the people who own them and show where results diverge.</p></div>
-   <div><h3>Run the checks</h3><p>Your team gets the agreed documentation and a walkthrough. We run the checks together so someone on your team can repeat them.</p></div>
+  <div class="eyebrow">Remote consulting</div>
+  <h2 id="process-title">Ways to work <em>together.</em></h2>
+  <div class="engagement-grid">
+   <article>
+    <div class="engagement-name">
+     <svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M6 32V5m0 1c7-5 15 5 24 0v15c-9 5-17-5-24 0"/></svg>
+     <h3>One-time project</h3>
+    </div>
+    <p>Two reports disagree and you need to know why. I trace the difference, document the cause and walk your team through a check they can repeat.</p>
+    <a class="line" data-engagement="project" href="#contact">Discuss a project</a>
+   </article>
+   <article>
+    <div class="engagement-name">
+     <svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M4 16A14 14 0 0 1 30 11m1-8v9h-9m10 8A14 14 0 0 1 6 25M5 33v-9h9"/></svg>
+     <h3>Fractional data governance</h3>
+    </div>
+    <p>I work with your team part time each week or month. I can keep your business glossary current, review recurring data issues and follow up with the people responsible for fixes.</p>
+    <a class="line" data-engagement="fractional" href="#contact">Discuss fractional support</a>
+   </article>
+  </div>
+  <div class="contract-route">
+   <h3>Corp-to-corp (C2C)</h3>
+   <p>Companies and staffing firms can ask about contracting directly with Goodrum Consulting LLC for either type of work.</p>
+   <a class="line" href="#contact" data-contract>Ask about C2C</a>
   </div>
  </div>
 </section>
@@ -273,8 +291,8 @@
  <div class="wrap block compose">
   <div class="contact-copy">
    <div class="eyebrow">Goodrum Consulting LLC</div>
-   <h2 id="contact-title">Discuss a <em>project.</em></h2>
-   <p>What decision is waiting on better data? Send a short description and I’ll reply with questions about scope and next steps.</p>
+   <h2 id="contact-title">What does your <em>team need?</em></h2>
+   <p>Tell me what’s getting in the way and how often you need help. We’ll agree on the scope, timing and fee before any work begins.</p>
    <div class="direct"><a class="line" href="mailto:contact@goodrumconsulting.com">contact@goodrumconsulting.com</a>
     <a href="tel:+18884792417" aria-label="Call toll free at 1 888 479 2417">1-888-479-2417</a></div>
    <details class="place"><summary>Conyers, Georgia · Metro Atlanta</summary><figure class="location">
@@ -327,15 +345,18 @@
    <form id="project-form" autocomplete="off" hidden>
     <label for="topic">What do you need help with?</label>
     <div class="select-wrap"><select id="topic"><option value="general">I’m still figuring it out</option><option value="governance">Data governance</option><option value="quality">Data quality</option><option value="ai">AI governance</option></select></div>
-    <label for="goal">Briefly describe the problem</label>
-    <textarea id="goal" rows="4" required maxlength="550" placeholder="Two reports show different totals for the same month. We’d like to understand why."></textarea>
-    <label for="target">Timeline <span>(optional)</span></label>
-    <input id="target" maxlength="90" placeholder="Before the next quarterly review">
+    <label for="engagement">How often do you need help?</label>
+    <div class="select-wrap"><select id="engagement"><option value="unsure">I’m not sure yet</option><option value="project">One-time project</option><option value="fractional">Fractional support</option></select></div>
+    <label class="contract-option" for="c2c"><input type="checkbox" id="c2c">I’d like to discuss corp-to-corp (C2C) terms.</label>
+    <label for="goal">Briefly describe what you need</label>
+    <textarea id="goal" rows="4" required maxlength="550" placeholder="We need help reviewing recurring errors in our monthly reports."></textarea>
+    <label for="target">Timing or hours <span>(optional)</span></label>
+    <input id="target" maxlength="90" placeholder="A deadline or hours per week">
     <p class="privacy">Leave out confidential records and personal data. You’ll review the draft before sending it from your email app.</p>
     <button type="submit" class="cta">Preview email</button>
    </form>
    <section id="business-ready" hidden aria-labelledby="brief-heading">
-    <h3 id="brief-heading" tabindex="-1">Your project inquiry</h3>
+    <h3 id="brief-heading" tabindex="-1">Your consulting inquiry</h3>
     <p class="dest">Recipient · contact@goodrumconsulting.com</p>
     <label for="brief-text" class="sr">Email draft</label>
     <textarea id="brief-text" rows="8" readonly></textarea>
@@ -344,7 +365,7 @@
     <p class="privacy">This is a draft. Send it from your email app to reach Dexter.</p>
     <button class="line" id="brief-edit" type="button">Edit inquiry</button>
    </section>
-   <noscript><p>Email a brief description of the project. Please leave out sensitive information.</p></noscript>
+   <noscript><p>Email a brief description, your preferred timing and whether you need a project or ongoing support. Mention any C2C requirements. Please leave out sensitive information.</p></noscript>
   </div>
  </div>
 </section>
@@ -353,7 +374,7 @@
  <div class="wrap">
   <div class="footmain">
    <div><a class="footname" href="#top">Goodrum Consulting LLC</a><p>Conyers, Georgia · Metro Atlanta</p></div>
-   <div><a href="#services">Consulting services</a><a href="#experience">Case studies</a><a href="#briefing">AI governance updates</a><a href="career-advising/index.html">Career advising</a></div>
+   <div><a href="#services">Consulting services</a><a href="#engagements">Ways to work together</a><a href="#experience">Case studies</a><a href="#briefing">AI governance updates</a><a href="career-advising/index.html">Career advising</a></div>
    <div><a href="mailto:contact@goodrumconsulting.com">contact@goodrumconsulting.com</a><a href="tel:+18884792417">1-888-479-2417</a></div>
   </div>
   <div class="footbase"><span>© 2026 Goodrum Consulting LLC</span><a target="_blank" rel="noopener noreferrer" href="https://ecorp.sos.ga.gov/BusinessSearch">Formed in Georgia in 2022 · Look up no. 22260125</a><button type="button" class="privacy-open">Inquiry privacy</button><a id="go-top" href="#top">Back to top</a></div>
