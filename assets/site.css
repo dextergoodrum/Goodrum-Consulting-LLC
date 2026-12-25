@@ -457,3 +457,110 @@ body:has(dialog[open]){overflow:hidden}
 .showcase{background:white}
 .samplebox{box-shadow:0 6px 30px rgba(15,49,80,.055);border:1px solid var(--line)}
 .briefing{background:#f3f8fc;border-block:1px solid #d5e3ee}
+
+/* Shared navigation */
+.header{border-bottom:1px solid #dce7ef}
+.head nav,.head{gap:clamp(16px,1.8vw,34px)}
+.head nav{font-size:clamp(.94rem,1.08vw,1.075rem)}
+.head nav a{white-space:nowrap}
+.service-nav{position:relative;display:flex;align-items:center}
+.service-toggle{display:grid;place-items:center;width:30px;height:42px;color:var(--blue);margin-right:-7px}
+.service-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.service-links{display:grid;position:absolute;top:100%;left:-19px;min-width:244px;padding:9px;background:white;box-shadow:0 12px 34px #082c481f;border:1px solid #dce7ef;border-radius:5px}
+.service-links a{padding:13px 14px;font-size:.96rem}
+.service-links a:hover,.service-links a:focus-visible{background:var(--ice);text-decoration:none}
+.contact-mobile{display:none}
+#nav-contact[aria-current]{background:var(--blue)}
+:where(main,main section,main article,#included,#adviser)[tabindex="-1"]:focus{outline:none}
+@media(min-width:1121px) and (max-width:1260px){
+ .head nav,.head{gap:16px}.head nav{font-size:.93rem}.brand{font-size:1.45rem;gap:10px}.header .cta{padding-inline:17px}
+}
+@media(max-width:1120px){
+ .head{gap:18px;min-height:76px}
+ .header .cta{margin-left:auto}
+ .head nav{display:none;position:absolute;inset:100% 0 auto;z-index:5;background:white;border-block:1px solid var(--line);box-shadow:0 16px 26px #0a254422;gap:0;font-size:1rem;padding:8px var(--pad) 16px;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow:auto}
+ .expanded nav{display:grid}
+ .menu{display:flex;justify-content:center;flex-direction:column;align-items:center;gap:6px;width:44px;height:44px;margin-right:-10px}
+ .menu span{width:23px;height:2px;background:var(--ink)}
+ .expanded .menu span:first-child{transform:translateY(4px) rotate(45deg)}
+ .expanded .menu span+span{transform:translateY(-4px) rotate(-45deg)}
+ .service-nav{display:grid;grid-template-columns:1fr 44px}
+ .service-toggle{width:44px;margin-right:0}
+ .service-links{position:static;grid-column:1/-1;background:#f1f7fb;box-shadow:none;padding:4px 8px;min-width:0}
+ .contact-mobile{display:block;font-weight:700;color:var(--blue)}
+ .head nav>:not(:last-child){border-bottom:1px solid #e3ebf2}
+}
+@media(max-width:660px){.head{min-height:72px;gap:12px}}
+@media(max-width:385px){.head{gap:6px}.menu{width:38px}}
+@media(max-width:330px){.head .brand{font-size:1rem}.head .cta{padding-inline:8px}}
+/* Page introductions */
+#overview{border-bottom:1px solid var(--line);padding-block:clamp(48px,5.25vw,91px)}
+.page-intro,.advising-intro{
+ background-color:#edf7ff;
+ background-image:linear-gradient(92deg,#f3f9fe 3%,rgb(243 249 254 / 94%) 28%,rgb(242 248 253 / 75%) 46%,transparent 72%),url("architecture.webp");
+ background-position:50% 50%;background-size:cover
+}
+.page-intro .wrap{padding-block:clamp(52px,4.7vw,90px) clamp(60px,5.2vw,100px)}
+.oversight-intro.page-intro{background-position:50% 33%}
+.studies-intro{background-position:50% 68%}
+.page-intro h1{margin:20px 0 17px;font-size:clamp(3.6rem,5.8vw,6.3rem)}
+.page-intro .lead{max-width:min(43vw,45ch);color:#203e58}
+.page-intro .line{color:#103e62}
+.page-intro .actions{margin-top:23px;gap:12px clamp(20px,2.15vw,38px)}
+.advising-intro{background-image:linear-gradient(98deg,#f3f9fe 12%,#f3f9fef0 39%,#eff7fc88 62%,#eff7fc26),url("architecture.webp")}
+.advising-intro .review{box-shadow:0 12px 45px #0b2f5121}
+.studies-intro+.fieldwork{background:white}
+.fieldwork+.showcase{background:#f3f8fc;border-bottom:1px solid var(--line)}
+.practice,.risk-review{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(52px,8vw,148px)}
+.practice article{display:flex;flex-direction:column;align-items:flex-start;scroll-margin-block-start:42px}
+.practice h2,.risk-review h2{font-size:clamp(2.5rem,3.55vw,4.25rem);margin-block:20px}
+.practice p+p{margin-top:12px;margin-bottom:28px}
+.takeaway{width:100%;border-top:1px solid var(--line);padding-top:23px;margin:auto 0 20px}
+.takeaway h3,.assessment h3{font-size:1.65rem;margin:0 0 9px}
+.takeaway p,.assessment-result p,.assessment-result li{font-size:clamp(1rem,1.1vw,1.12rem);line-height:1.5}
+.risk-review{align-items:start;padding-block:clamp(52px,6vw,95px);grid-template-columns:.87fr 1.13fr}
+.assessment-copy .line{margin-top:23px}
+.assessment label{cursor:pointer;display:flex;align-items:flex-start;gap:14px;border-top:1px solid var(--line);padding:17px 0;font-size:clamp(1rem,1.24vw,1.2rem);line-height:1.45}
+.assessment input{accent-color:var(--blue);width:20px;height:20px;flex:none;margin:2px 0 0}
+.assessment input:focus-visible{outline:3px solid #ce7010;outline-offset:3px}
+.assessment-result{padding:24px 26px;background:var(--ice);border-left:3px solid var(--blue)}
+.assessment-result ul{margin:11px 0 0;padding-left:18px;color:var(--sub)}
+.assessment-result li:not([hidden])~li{margin-top:11px}
+.next-step{background:var(--ice);border-top:1px solid #d5e3ee}
+.next-step .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-block:clamp(42px,4.5vw,80px)}
+.next-step h2{font-size:clamp(2.15rem,3vw,3.4rem);margin:0 0 14px}
+.next-step p{max-width:58ch}
+.next-step a{flex:none}
+body[data-page=case-studies] .next-step{background:white;border-top:0}
+@media(max-width:960px){
+ .practice,.risk-review{gap:5vw}
+ .page-intro .lead{max-width:55vw}.page-intro .actions{max-width:60vw}
+ .page-intro{background-image:linear-gradient(90deg,#f3f9fe 5%,#f3f9fef2 35%,#f3f9fece 54%,transparent 83%),url("architecture.webp")}
+ .advising-intro{background-image:linear-gradient(114deg,#f3f9fe 15%,#f3f9fef0 45%,#eef7fc55),url("architecture.webp");background-position:25% center}
+}
+@media(max-width:760px){
+ .practice,.risk-review{grid-template-columns:1fr;gap:44px}
+ .practice article+article{border-top:1px solid var(--line);padding-top:40px;scroll-margin-block-start:0}
+ .next-step .wrap{flex-direction:column;align-items:flex-start;gap:20px}
+ .practice h2,.risk-review h2{font-size:clamp(2.35rem,7.6vw,3.15rem)}
+ .practice p+p{margin-bottom:19px}.takeaway{padding-top:14px}
+}
+@media(max-width:660px){
+ .page-intro,.advising-intro{background-color:#f3f9fe;background-image:linear-gradient(to bottom,#f3f9fe calc(100% - 31vw),transparent calc(100% - 6vw)),url("architecture.webp");background-repeat:no-repeat;background-size:100% 100%,122% auto;}
+ .page-intro,.oversight-intro.page-intro,.advising-intro{background-position:center,right bottom}
+ .page-intro .wrap{padding-block:40px max(101px,30vw)}
+ .page-intro h1{font-size:clamp(2.28rem,10.2vw,3.65rem);margin-block:17px}
+ .page-intro .actions{max-width:100%;margin-top:18px;gap:10px 18px}
+ .page-intro .actions .line{font-size:.92rem}
+ .page-intro .lead{font-size:1.07rem;max-width:43ch}
+ .assessment-result{padding:20px}.assessment label{gap:10px}
+ .advising-intro{background-size:100% 100%,auto 65%;background-image:linear-gradient(to bottom,#f3f9fe 46%,#f3f9fe44 100%),url("architecture.webp")}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes arrive{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+ .page-intro .wrap,.session-intro,.hero .wrap{animation:arrive .32s ease-out}
+ .service-links,.expanded nav{animation:arrive .16s ease-out}
+ .service-toggle svg,.menu span{transition:transform .16s ease}
+ .line,.head nav a{transition:color .16s ease,background-color .16s ease}
+}
+@media print{.page-intro,.advising-intro{background:white}.page-intro .wrap{padding-block:15px}.next-step,.assessment input{display:none}}

@@ -1,81 +1,116 @@
 'use strict';
 (()=>{
  const one=q=>document.querySelector(q),all=q=>Array.from(document.querySelectorAll(q)),by=id=>document.getElementById(id);
- const hdr=one('.header'),menu=one('.menu'),nav=one('nav'),home=by('consulting'),career=by('career'),contact=by('nav-contact'),adv=by('advice-link'),dock=by('dock');
- function fold(on){hdr.classList.toggle('expanded',on);menu.setAttribute('aria-expanded',String(on));menu.setAttribute('aria-label',on?'Close menu':'Open menu')}
- menu.onclick=()=>{const on=!hdr.classList.contains('expanded');fold(on);if(on)nav.querySelector('a').focus()};
- document.addEventListener('click',e=>{if(!menu.contains(e.target))fold(false)});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hdr.classList.contains('expanded')){fold(false);menu.focus()}});
- hdr.addEventListener('focusout',e=>{if(e.relatedTarget&&!hdr.contains(e.relatedTarget))fold(false)});
+ const hdr=one('.header'),menu=one('.menu'),nav=by('navigation'),toggle=one('.service-toggle'),links=by('service-links'),dock=by('dock');
+ const views=all('[data-view]'),portable=views.length>0,body=document.body;
+ const pages={home:document.title,services:'Consulting services', 'ai-governance':'AI governance','case-studies':'Case studies','career-advising':'Résumé review & career advising'};
+ const legacy={
+  services:'services/',engagements:'services/#engagements',capabilities:'services/#capabilities',
+  'ai-governance':'ai-governance/',briefing:'ai-governance/#briefing',
+  experience:'case-studies/#experience',example:'case-studies/#example',career:'career-advising/',
+  included:'career-advising/#included',adviser:'career-advising/#adviser',request:'career-advising/#request'
+ };
+ function submenu(open){
+  links.hidden=!open;
+  toggle.setAttribute('aria-expanded',String(open));
+ }
+ function fold(open){
+  hdr.classList.toggle('expanded',open);
+  menu.setAttribute('aria-expanded',String(open));
+  menu.setAttribute('aria-label',open?'Close menu':'Open menu');
+  if(!open)submenu(false);
+ }
+ toggle.hidden=false;
+ toggle.onclick=()=>submenu(links.hidden);
+ toggle.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();submenu(true);links.querySelector('a').focus()}
+ });
+ menu.onclick=()=>{const open=!hdr.classList.contains('expanded');fold(open);if(open)nav.querySelector('a').focus()};
+ document.addEventListener('click',e=>{
+  if(e.target.closest('a')||!hdr.contains(e.target))fold(false);
+  else if(!e.target.closest('.service-nav'))submenu(false);
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(!links.hidden){submenu(false);toggle.focus()}
+  else if(hdr.classList.contains('expanded')){fold(false);menu.focus()}
+ });
+ document.addEventListener('focusin',e=>{
+  if(!hdr.contains(e.target))fold(false);
+  else if(!e.target.closest('.service-nav'))submenu(false);
+ });
+ const compact=matchMedia('(max-width: 1120px)');
+ compact.addEventListener('change',()=>fold(false));
  one('.privacy-open').onclick=()=>by('privacy-modal').showModal();
  function updateDock(){
   if(!dock)return;
-  dock.hidden=career.hidden||window.innerWidth>820||by('review-actions').getBoundingClientRect().bottom>0||by('request').getBoundingClientRect().top<innerHeight;
+  dock.hidden=body.dataset.page!=='career-advising'||innerWidth>820||by('review-actions').getBoundingClientRect().bottom>0||by('request').getBoundingClientRect().top<innerHeight;
  }
+ function choose(group,picked){
+  group.forEach(b=>{const sel=b===picked;by(b.getAttribute('aria-controls')).hidden=!sel;b.setAttribute('aria-pressed',String(sel))})
+ }
+ const studies=all('.study-choices button'),samples=all('.case-picker button');
+ [studies,samples,...all('.choose-row').map(g=>Array.from(g.querySelectorAll('button')))].forEach(group=>{
+  group.forEach(b=>b.onclick=()=>choose(group,b));
+ });
+ if(studies.length){choose(studies,studies[0]);one('.study-choices').hidden=false}
+ const risks=all('.assessment input');
+ function assess(){
+  const any=risks.some(box=>box.checked);
+  by('risk-hint').hidden=any;
+  by('risk-checks').hidden=!any;
+  risks.forEach(box=>by('check-'+box.value).hidden=!box.checked);
+ }
+ risks.forEach(box=>box.addEventListener('change',assess));
+ if(risks.length){assess();window.addEventListener('pageshow',assess)}
+ function preset(params){
+  const sample=samples.find(b=>b.id==='tab-'+params.get('sample'));
+  if(sample)choose(samples,sample);
+  if(!by('project-form')||!by('business-ready').hidden||by('goal').value.trim()||by('target').value.trim())return;
+  const topic=params.get('topic'),mode=params.get('engagement');
+  if(['governance','quality','ai'].includes(topic))by('topic').value=topic;
+  if(['project','fractional'].includes(mode))by('engagement').value=mode;
+  if(params.get('c2c')==='1')by('c2c').checked=true;
+ }
+ if(!portable)preset(new URLSearchParams(location.search));
  function route(){
   const id=location.hash.slice(1),target=by(id);
-  if(!career&&['career','included','adviser','request'].includes(id)){location.replace('career-advising/index.html#'+id);return}
-  const advising=!!career && (!home||(id==='main'&&!career.hidden)||(target && career.contains(target)));
-  if(home&&career){
-   career.hidden=!advising;home.hidden=!!advising;
-   document.title=advising?'Résumé review & career advising | Goodrum Consulting':'Goodrum Consulting | Data governance, data quality & AI governance';
-   contact.href=advising?'#request':'#contact';
-   contact.textContent=advising?'Inquire':'Contact';
-   by('go-top').href=advising?'#career':'#top';
+  if(!portable&&body.dataset.page==='home'&&!target&&Object.hasOwn(legacy,id)){
+   location.replace(legacy[id]);return;
   }
-  if(advising)adv.setAttribute('aria-current','page');else adv.removeAttribute('aria-current');
-  if(target&&id!=='main'){
-   if(id==='top'||id==='career')window.scrollTo(0,0);
-   else if(['contact','engagements','about','experience','capabilities','adviser','ai-governance','briefing','example','services','included','request'].includes(id))target.scrollIntoView({block:'start'});
-   if(['top','career','contact','engagements','about','experience','capabilities','adviser','ai-governance','briefing','example','services','included','request'].includes(id)){target.tabIndex=-1;target.focus({preventScroll:true})}
+  const isPage=Object.hasOwn(pages,id);
+  if(portable){
+   let current=isPage?id:target?.closest('[data-view]')?.dataset.view;
+   current=current || (id?body.dataset.page:'home');
+   views.forEach(view=>{view.hidden=view.dataset.view!==current});
+   body.dataset.page=current;
+   document.title=pages[current]+(current==='home'?'':' | Goodrum Consulting');
+  }
+  const page=body.dataset.page;
+  const here=(page==='home'&&['about','contact'].includes(id))?id:page;
+  all('[data-dest]').forEach(a=>{
+   if(a.dataset.dest===here)a.setAttribute('aria-current',page===here?'page':'location');
+   else a.removeAttribute('aria-current');
+  });
+  if(portable&&(!id||isPage)||id==='top'||id==='career'){
+   window.scrollTo(0,0);
+   if(id)by('main').focus({preventScroll:true});
+  }else if(target&&target.matches('main,section,article,#included,#adviser,#request,#demo')&&!target.closest('[hidden]')){
+   target.tabIndex=-1;
+   target.focus({preventScroll:true});
+   target.scrollIntoView({block:'start'});
   }
   updateDock();
  }
+ if(portable)document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(!a||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  if(a.dataset.query)preset(new URLSearchParams(a.dataset.query));
+  if(a.hash===location.hash){e.preventDefault();route()}
+ });
  window.addEventListener('hashchange',route);
  ['scroll','resize','load','pageshow'].forEach(k=>window.addEventListener(k,updateDock,{passive:true}));
  document.addEventListener('toggle',updateDock,true);
- function choose(group,picked){
-   group.forEach(b=>{const sel=b===picked;by(b.getAttribute('aria-controls')).hidden=!sel;b.setAttribute('aria-pressed',String(sel))})
- }
- const studyPicker=one('.study-choices');
- if(studyPicker){
-  const choices=all('.study-choices button');
-  choices.forEach(b=>b.addEventListener('click',()=>choose(choices,b)));
-  choose(choices,choices[0]);
-  studyPicker.hidden=false;
- }
- const picks=all('.case-picker button');
- let selectedByVisitor=false;
- if(by('topic'))by('topic').addEventListener('change',()=>{selectedByVisitor=true});
- all('[data-engagement],[data-contract]').forEach(link=>link.addEventListener('click',event=>{
-  if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!by('business-ready').hidden)return;
-  if(link.hasAttribute('data-contract')){
-   by('c2c').checked=true;
-  }else{
-   by('engagement').value=link.dataset.engagement;
-   if(link.dataset.engagement==='fractional'&&!selectedByVisitor&&!by('goal').value.trim()&&!by('target').value.trim()){
-    by('topic').value='governance';
-   }
-  }
- }));
- function showCase(button){
-  choose(picks,button);
-  if(!selectedByVisitor&&!by('goal').value.trim()&&!by('target').value.trim()&&by('business-ready').hidden){
-    by('topic').value=button.id.slice(4);
-  }
- }
- picks.forEach(b=>b.onclick=()=>showCase(b));
- all('.choose-row').forEach(group=>{const controls=Array.from(group.querySelectorAll('button'));controls.forEach(b=>b.onclick=()=>choose(controls,b))});
- all('[data-topic]').forEach(a=>a.addEventListener('click',()=>{
-  const key=a.dataset.topic;
-  showCase(by('tab-'+key));
-  if(location.hash==='#example')by('example').scrollIntoView({block:'start'});
- }));
- all('[data-ai-inquiry]').forEach(a=>a.addEventListener('click',()=>{
-  if(!by('goal').value.trim()&&!by('target').value.trim()&&by('business-ready').hidden) {
-    by('topic').value='ai';selectedByVisitor=true;
-  }
- }));
  function prepare(config){
   const [form,ready,draft,open,copy,feedback,edit,heading]=config.ids.map(by);
   if(!form)return;
