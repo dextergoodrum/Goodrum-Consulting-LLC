@@ -87,6 +87,14 @@
    document.title=pages[current]+(current==='home'?'':' | Goodrum Consulting');
   }
   const page=body.dataset.page;
+  const profile=by('founder');
+  if(profile&&id==='founder'){
+   profile.open=true;
+   profile.querySelector('summary').focus({preventScroll:true});
+   profile.scrollIntoView({block:'start'});
+  }else if(portable&&profile&&page!=='case-studies'){
+   profile.open=false;
+  }
   const here=(page==='home'&&['about','contact'].includes(id))?id:page;
   all('[data-dest]').forEach(a=>{
    if(a.dataset.dest===here)a.setAttribute('aria-current',page===here?'page':'location');
@@ -95,16 +103,17 @@
   if(portable&&(!id||isPage)||id==='top'||id==='career'){
    window.scrollTo(0,0);
    if(id)by('main').focus({preventScroll:true});
-  }else if(target&&target.matches('main,section,article,#included,#adviser,#request,#demo')&&!target.closest('[hidden]')){
+  }else if(target&&target.matches('main,section,article,#included,#adviser,#request,#demo,#c2c-contracts')&&!target.closest('[hidden]')){
    target.tabIndex=-1;
    target.focus({preventScroll:true});
    target.scrollIntoView({block:'start'});
   }
   updateDock();
  }
- if(portable)document.addEventListener('click',e=>{
+ document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');
   if(!a||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  if(!portable&&a.hash!=='#founder')return;
   if(a.dataset.query)preset(new URLSearchParams(a.dataset.query));
   if(a.hash===location.hash){e.preventDefault();route()}
  });

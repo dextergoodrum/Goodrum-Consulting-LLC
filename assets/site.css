@@ -384,7 +384,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 
 /* Founder profile */
-#about{max-width:1120px;padding-block:clamp(52px,5.25vw,88px)}
+.founder-bio .profile{max-width:1120px;margin:auto;padding-block:22px clamp(38px,4vw,64px)}
 .profile .founder-section{display:grid;grid-template-columns:clamp(210px,21vw,260px) minmax(0,1fr);gap:clamp(38px,5vw,78px);align-items:center}
 .profile .headshot{width:100%;max-width:none;float:none;margin:0}
 .profile .headshot img{width:100%;height:auto;aspect-ratio:auto;border-radius:5px}
@@ -441,7 +441,7 @@ body:has(dialog[open]){overflow:hidden}
  .profile .workplaces span{font-size:.88rem}
  .profile .credentials{margin-top:20px}
  .profile .credentials summary{padding-block:16px;font-size:.96rem}
- #about{padding-block:36px}
+ .founder-bio .profile{padding-block:14px 36px}
 }
 @media(max-width:360px){
  .profile .founder-section{column-gap:15px}
@@ -564,3 +564,45 @@ body[data-page=case-studies] .next-step{background:white;border-top:0}
  .line,.head nav a{transition:color .16s ease,background-color .16s ease}
 }
 @media print{.page-intro,.advising-intro{background:white}.page-intro .wrap{padding-block:15px}.next-step,.assessment input{display:none}}
+
+/* Engagement options on the firm homepage */
+.ways{background:#10274a;color:white}
+.ways-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:clamp(30px,3vw,55px)}
+.ways-inner a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:7px;font:400 clamp(1.65rem,2.13vw,2.6rem)/1.14 var(--serif);letter-spacing:-.033em}
+.ways-inner a:not(:last-child){padding-right:clamp(24px,3vw,55px)}
+.ways-inner a+a{border-left:1px solid #476184;padding-left:clamp(24px,3vw,55px)}
+.ways-inner svg{width:clamp(21px,1.85vw,32px);height:auto;stroke:var(--sky);stroke-width:1.55;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ways-inner a:hover,.ways-inner a:focus-visible{color:var(--sky)}
+@media(prefers-reduced-motion:no-preference){
+ .ways-inner svg{transition:transform .18s ease}
+ .ways-inner a:is(:hover,:focus-visible) svg{transform:translateX(4px)}
+}
+#project,#fractional,#c2c-contracts{scroll-margin-top:35px}
+#c2c-contracts:focus{outline:0}
+.firm{background:#f2f7fb;border-bottom:1px solid #dbe5ed}
+.firm-content{display:grid;grid-template-columns:.9fr 1.1fr;align-items:start;gap:6vw;padding-block:clamp(52px,5.6vw,105px)}
+.firm-content h2{margin:18px 0 0;font-size:clamp(2.5rem,4vw,4.8rem)}
+.firm-content .lead{color:var(--ink);max-width:53ch;font-size:clamp(1.1rem,1.36vw,1.4rem)}
+.firm-content p+p{margin-top:14px;max-width:62ch}
+.firm-content .actions{margin-top:21px;gap:11px 26px}
+.founder-bio{border-bottom:0!important;scroll-margin-top:15px}
+.founder-bio>summary{padding-block:clamp(22px,2.2vw,36px);color:var(--blue);font:700 1rem/1.5 DM,sans-serif;letter-spacing:0}
+.founder-bio>summary:hover{text-decoration:underline;text-underline-offset:4px}
+.founder-bio>summary::after{font-size:1.35rem}
+@media(max-width:960px){
+ .ways-inner a{font-size:clamp(1.16rem,2.36vw,1.5rem);gap:7px}
+ .ways-inner a:not(:last-child){padding-right:2.2vw}
+ .ways-inner a+a{padding-left:2.2vw}
+ .ways-inner svg{width:18px}
+ .firm-content{gap:4vw;grid-template-columns:1fr 1.45fr}
+}
+@media(max-width:760px){
+ .firm-content{grid-template-columns:1fr;gap:23px}
+ .firm-content .actions{gap:12px 20px}
+ .firm-content .line{font-size:.965rem}
+ .ways-inner{display:block;padding-block:9px}
+ .ways-inner a,.ways-inner a:not(:last-child){padding:15px 0;font-size:1.38rem}
+ .ways-inner a+a{border-left:0;border-top:1px solid #3c5475;padding-left:0}
+ .ways-inner svg{width:21px}
+}
+@media print{.ways{display:none}}
